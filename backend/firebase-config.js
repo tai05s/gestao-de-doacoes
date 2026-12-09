@@ -12,5 +12,5 @@
   };
   global.FIREBASE_LOGIN_EMAIL = env.VITE_FIREBASE_LOGIN_EMAIL || '';
   global.FIREBASE_AUTH_EMULATOR_URL = env.VITE_FIREBASE_AUTH_EMULATOR_URL || '';
-  global.DONATION_API_URL = env.VITE_API_BASE_URL || '/api';
+  global.DONATION_API_URL = (env.VITE_API_BASE_URL || '/api').trim().replace(/\/+$/, '') || '/api';
 })(window);
