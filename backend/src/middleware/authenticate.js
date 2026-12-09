@@ -3,12 +3,14 @@ import { AppError } from '../errors/app-error.js';
 
 const MAX_AUTHORIZATION_LENGTH = 8192;
 
-const allowedEmails = new Set(
-  (process.env.API_ALLOWED_EMAILS || '')
-    .split(',')
-    .map((email) => email.trim().toLowerCase())
-    .filter(Boolean),
-);
+function getAllowedEmails() {
+  return new Set(
+    (process.env.API_ALLOWED_EMAILS || '')
+      .split(',')
+      .map((email) => email.trim().toLowerCase())
+      .filter(Boolean),
+  );
+}
 
 export function extractBearerToken(authorization) {
   if (typeof authorization !== 'string' || authorization.length > MAX_AUTHORIZATION_LENGTH) {
@@ -44,7 +46,7 @@ export async function authenticate(req, res, next) {
     const decodedToken = await getAuth().verifyIdToken(token);
     const email = decodedToken.email?.toLowerCase();
 
-    if (!email || !allowedEmails.has(email)) {
+    if (!email || !getAllowedEmails().has(email)) {
       return next(new AppError(403, 'ACCESS_DENIED', 'Esta conta não está autorizada a acessar os dados.'));
     }
 

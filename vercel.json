@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm --prefix backend install --omit=dev && npm --prefix MeusProjetos/meu-app-react install",
+  "buildCommand": "npm --prefix MeusProjetos/meu-app-react run build",
+  "outputDirectory": "MeusProjetos/meu-app-react/dist",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.mjs"
+    }
+  ]
+}

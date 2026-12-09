@@ -4,7 +4,11 @@ const MAX_BATCH_SIZE = 400;
 
 export class FirestoreRepository {
   constructor(collectionName) {
-    this.collection = getFirestore().collection(collectionName);
+    this.collectionName = collectionName;
+  }
+
+  get collection() {
+    return getFirestore().collection(this.collectionName);
   }
 
   async list() {
