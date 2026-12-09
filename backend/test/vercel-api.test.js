@@ -4,6 +4,7 @@ import http from 'node:http';
 import test from 'node:test';
 import { deleteApp, getApps } from 'firebase-admin/app';
 import handler from '../../api/index.mjs';
+import appDirHandler from '../../MeusProjetos/meu-app-react/api/index.mjs';
 import { resolveFirebaseAdminConfig } from '../src/firebase-admin.js';
 
 test('resolves Firebase Admin credentials from JSON, base64, split env vars, and ADC', () => {
@@ -62,6 +63,8 @@ test('Vercel API handler serves /api/health and returns JSON errors with X-Forwa
   const previousEmulator = process.env.FIRESTORE_EMULATOR_HOST;
   delete process.env.FIREBASE_ADMIN_PROJECT_ID;
   delete process.env.FIRESTORE_EMULATOR_HOST;
+
+  assert.equal(handler, appDirHandler);
 
   const server = http.createServer(handler);
   server.listen(0);
